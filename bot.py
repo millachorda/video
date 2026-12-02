@@ -343,15 +343,20 @@ async def main():
 
     bot = Bot(token=TELEGRAM_TOKEN)
     async with bot:
-        with open(archivo_final_mp4, "rb") as video_file:
-            await bot.send_video(
-                chat_id=TELEGRAM_CHAT_ID, video=video_file, caption=mensaje_texto,
-                parse_mode="Markdown", supports_streaming=True,
-                # Con las medidas, Telegram lo enseña vertical a pantalla completa (si no, pequeño y con bordes)
-                width=montaje.ANCHO, height=montaje.ALTO, duration=int(duracion_voz + montaje.CIERRE),
-                write_timeout=300, read_timeout=300, connect_timeout=60,
-            )
-        print("¡Video enviado con éxito a tu aplicación móvil!")
+        # Si Telegram falla, el vídeo ya está publicado: hay que seguir y guardar el progreso igualmente,
+        # o la siguiente ejecución volvería a publicar la misma historia
+        try:
+            with open(archivo_final_mp4, "rb") as video_file:
+                await bot.send_video(
+                    chat_id=TELEGRAM_CHAT_ID, video=video_file, caption=mensaje_texto,
+                    parse_mode="Markdown", supports_streaming=True,
+                    # Con las medidas, Telegram lo enseña vertical a pantalla completa (si no, pequeño y con bordes)
+                    width=montaje.ANCHO, height=montaje.ALTO, duration=int(duracion_voz + montaje.CIERRE),
+                    write_timeout=300, read_timeout=300, connect_timeout=60,
+                )
+            print("¡Video enviado con éxito a tu aplicación móvil!")
+        except Exception as e:
+            print(f"AVISO: no se pudo mandar el vídeo a Telegram ({e}); se sigue igualmente.")
 
         casos_en_cola = [h for h in historias_restantes if not es_parte_pendiente(h)]
         if len(casos_en_cola) < AVISO_HISTORIAS_RESTANTES and GEMINI_API_KEY and not PRUEBA:
@@ -374,10 +379,13 @@ async def main():
 
         quedan = len(casos_en_cola)
         if quedan < AVISO_HISTORIAS_RESTANTES:
-            await bot.send_message(
-                chat_id=TELEGRAM_CHAT_ID,
-                text=f"⚠️ Aviso: solo quedan {quedan} historias en historias.txt. Añade más para que el bot no se pare.",
-            )
+            try:
+                await bot.send_message(
+                    chat_id=TELEGRAM_CHAT_ID,
+                    text=f"⚠️ Aviso: solo quedan {quedan} historias en historias.txt. Añade más para que el bot no se pare.",
+                )
+            except Exception as e:
+                print(f"AVISO: Telegram no respondió ({e}).")
 
     # -----------------------------------------------------------
     # 7. Guardar progreso

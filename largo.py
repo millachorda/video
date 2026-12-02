@@ -128,9 +128,10 @@ orden que el texto, de cosas concretas que se puedan ver (objetos, lugares, acci
     # A veces Gemini devuelve el JSON mal formado (una coma o unas comillas de menos) o un guion corto:
     # se vuelve a pedir hasta 3 veces antes de rendirse
     ultimo_error = None
-    for intento in range(3):
+    for intento in range(5):
         try:
-            datos = json.loads(_pedir_con_paciencia(instrucciones))
+            # strict=False acepta saltos de línea dentro de los textos, el fallo más típico de Gemini
+            datos = json.loads(_pedir_con_paciencia(instrucciones), strict=False)
             capitulos = [c for c in datos.get("capitulos", [])
                          if isinstance(c, dict) and len(c.get("texto", "")) > 600]
             if len(capitulos) < 4 or len(datos.get("intro", "")) < 300 or len(datos.get("cierre", "")) < 200:
@@ -139,7 +140,7 @@ orden que el texto, de cosas concretas que se puedan ver (objetos, lugares, acci
             return datos
         except ValueError as e:  # json.JSONDecodeError también es un ValueError
             ultimo_error = e
-            print(f"Aviso: guion no válido ({e}); lo pido otra vez ({intento + 2}/3)...")
+            print(f"Aviso: guion no válido ({e}); lo pido otra vez ({intento + 2}/5)...")
     raise ultimo_error
 
 
