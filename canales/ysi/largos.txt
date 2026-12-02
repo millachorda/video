@@ -3,3 +3,4 @@ atmosfera_duplicar_oxigeno
 desiertos_paneles_solares
 tunel_polo_a_polo
 desaparicion_sal_oceanos
+desaparicion_hongos
