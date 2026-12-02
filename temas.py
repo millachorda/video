@@ -71,3 +71,39 @@ Devuelve solo un objeto JSON: {{"repetido": true}} o {{"repetido": false}}.""", 
     except Exception as e:
         print(f"Aviso: no se pudo confirmar si el tema se repite ({e}); se da por bueno.")
         return False
+
+
+def _existe_en_wikipedia(titulo, idioma):
+    import urllib.parse, urllib.request
+    url = (f"https://{idioma}.wikipedia.org/w/api.php?action=query&redirects=1&format=json&titles="
+           + urllib.parse.quote(titulo))
+    req = urllib.request.Request(url, headers={"User-Agent": "VideoBot/1.0 (bot de vídeos educativos)"})
+    paginas = json.load(urllib.request.urlopen(req, timeout=20))["query"]["pages"]
+    return not any(k == "-1" or "missing" in v for k, v in paginas.items())
+
+
+def inventada(texto, api_key=None):
+    """True si el caso no tiene artículo en la Wikipedia (española o inglesa): Gemini a veces se inventa casos
+    "reales" con nombres y fechas creíbles. Si no se puede comprobar (Gemini o Wikipedia caídos), se da por bueno."""
+    api_key = api_key or os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        return False
+    try:
+        from historias_ia import _pedir, MODELOS_LIGEROS
+        respuesta = json.loads(_pedir(api_key, f"""¿Qué artículo de la Wikipedia trata del caso, la persona o el suceso
+principal de esta historia? Da el título EXACTO del artículo en la Wikipedia en español y en inglés (el que exista).
+Si el caso no existe o no tiene artículo propio en la Wikipedia, devuelve null en los dos. No adivines.
+
+Historia:
+{texto[:400]}
+
+Devuelve solo un objeto JSON: {{"es": "título o null", "en": "título o null"}}.""", 90, 0.1, espera_maxima=40,
+                                      intentos=1, modelos=MODELOS_LIGEROS))
+        candidatos = [(idioma, respuesta.get(idioma)) for idioma in ("es", "en")]
+        candidatos = [(i, t) for i, t in candidatos if isinstance(t, str) and t.strip() and t.lower() != "null"]
+        if not candidatos:
+            return True
+        return not any(_existe_en_wikipedia(t, i) for i, t in candidatos)
+    except Exception as e:
+        print(f"Aviso: no se pudo comprobar si el caso es real ({e}); se da por bueno.")
+        return False

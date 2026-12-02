@@ -183,6 +183,11 @@ async def main():
     while lineas and not es_parte_pendiente(lineas[0]) and temas.repetida(lineas[0], publicados, GEMINI_API_KEY):
         print(f"Tema ya publicado, se salta: {lineas[0][:80]}")
         lineas = lineas[1:]
+    # Canales de casos reales: fuera los casos que Gemini se ha inventado (sin artículo en la Wikipedia)
+    while (CANAL.get("verificar_real") and lineas and not es_parte_pendiente(lineas[0])
+           and temas.inventada(lineas[0], GEMINI_API_KEY)):
+        print(f"Caso sin artículo en la Wikipedia (posiblemente inventado), se salta: {lineas[0][:80]}")
+        lineas = lineas[1:]
     if not lineas and GEMINI_API_KEY:
         print("La cola se ha quedado sin temas nuevos: pidiendo otra tanda a Gemini...")
         try:

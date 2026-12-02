@@ -19,6 +19,8 @@ CANALES = {
         "voces_reserva": ["en-US-BrianMultilingualNeural", "es-ES-AlvaroNeural"],
         "acento": (255, 222, 0), "planos": (2.2, 3.4), "golpes": True, "destellos": True, "marcadores": None,
         "sufijo_titulo": " (caso REAL)",
+        # Antes de publicar se comprueba que el caso tenga artículo en la Wikipedia (Gemini a veces se los inventa)
+        "verificar_real": True,
         "tiktok": True,               # La cuenta de TikTok conectada es la de este canal
         "partes": 1,                  # Shorts autónomos: cada vídeo, una historia completa
         "serie": ("Este caso real de misterio", "la investigación, las pruebas, los testigos, las teorías…",
