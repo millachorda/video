@@ -145,6 +145,9 @@ Reglas:
         "encargo_historias": """historias para vídeos cortos de un canal sobre cómo empezaron las marcas y empresas que todo el mundo conoce.
 
 Qué funciona en este canal (los datos lo demuestran):
+- REGLA DE ORO: solo marcas que conoce cualquier chaval de 15 años en España y en Latinoamérica. Prohibidas las
+  marcas regionales o pequeñas (Panishop, Campofrío, Central Lechera Asturiana, Eroski, Camper, Olivetti, Toni & Guy…):
+  esos vídeos no llegan a 200 visitas. Si dudas de si es lo bastante famosa, no lo es.
 - Marcas que el público de España usa o conoce SÍ o SÍ: Zara, Mercadona, Chupa Chups, Mango, IKEA, Nike, Adidas y Puma, Apple, Coca-Cola, McDonald's, Netflix, Red Bull, LEGO, Starbucks, Ferrari y Lamborghini, Spotify, Amazon, Nintendo, Samsung, PlayStation, Telepizza, Primark, Rolex… Evita empresas o personas que el gran público no conoce.
 - Mezcla tres tipos: cómo empezó una marca famosa desde casi nada; el error que costó miles de millones (Blockbuster y Netflix, Kodak y la cámara digital, Nokia y el smartphone, la discográfica que rechazó a los Beatles…); y rivalidades (Adidas contra Puma, Ferrari contra Lamborghini, Coca-Cola contra Pepsi).
 - Lo que más visitas trae es UN DATO SORPRENDENTE Y POCO CONOCIDO de una marca famosa (Dalí diseñó el logo de
@@ -186,7 +189,8 @@ Reglas:
         "categoria": "24",
         "tema": "relato corto de terror y suspense de ficción",
         "ejemplos_gancho": "'Mi vecino lleva tres días sin parpadear', "
-                           "'Las 3:33 y alguien llama desde mi móvil'",
+                           "'Las 3:33 y alguien llama desde mi móvil', "
+                           "'Si oyes tu nombre en el bosque, no contestes'",
         "ganchos_genericos": ["Esto empezó una noche normal.", "Nunca debí abrir esa puerta.",
                               "Escucha esto antes de dormir."],
         "estilo_busquedas": "nocturnos, oscuros e inquietantes",
@@ -204,7 +208,13 @@ Reglas:
 - Ficción original: inventa personajes y situaciones (en primera o tercera persona). No uses nombres de personas reales ni presentes hechos reales como si fueran ciertos.
 - Miedo psicológico y suspense (algo que no encaja, una presencia, una regla que no se debe romper…), sin violencia explícita ni gore.
 - La primera frase tiene que inquietar por sí sola y el final deja un giro o una pregunta inquietante.
-- Ambiéntalo en sitios cotidianos (el colegio, un ascensor, un Uber, el trabajo de noche, una casa rural…).
+- Lo que da miedo es una PRESENCIA o una AMENAZA (alguien que no debería estar, algo que imita a una persona, una
+  regla que alguien rompe, una llamada, una visita a medianoche), nunca un aparato raro. PROHIBIDA la fórmula
+  "Mi [electrodoméstico/objeto] en [ciudad] hace algo extraño" (tostadoras, routers, impresoras, lavadoras, cajeros,
+  felpudos…): esos vídeos no pasan de 30 visitas. No pongas el nombre de la ciudad en la primera frase.
+- Varía mucho de un relato a otro: carreteras de noche, bosques, pueblos abandonados, hospitales, campamentos,
+  turnos de noche, mensajes de alguien que ya murió, niños que dicen cosas que no deberían saber, "reglas" de un
+  trabajo raro, alguien que llama a la puerta y se parece a un familiar…
 - Ritmo de miedo: frases cortas y pausas con puntos suspensivos ("La puerta seguía cerrada… pero el pomo giraba.") justo antes del momento más tenso.
 - Es ficción ORIGINAL: no adaptes creepypastas ni leyendas ya publicadas.""",
     },
