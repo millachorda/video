@@ -6,3 +6,4 @@ desaparicion_sal_oceanos
 desaparicion_hongos
 desaparicion_efecto_invernadero
 luna_acercandose_tierra
+caer_lago_lava
