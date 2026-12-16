@@ -9,3 +9,4 @@ luna_acercandose_tierra
 caer_lago_lava
 gota_agua_velocidad_luz
 cierre_estrecho_gibraltar
+desaparicion_virus
