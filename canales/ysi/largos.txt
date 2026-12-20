@@ -11,3 +11,4 @@ gota_agua_velocidad_luz
 cierre_estrecho_gibraltar
 desaparicion_virus
 cabeza_acelerador_lhc
+desaparicion_atmosfera_1_minuto
