@@ -15,3 +15,4 @@ desaparicion_atmosfera_1_minuto
 toda_el_agua_dulce_congelada
 piscina_combustible_nuclear
 caer_dentro_saturno
+bomba_nuclear_luna
