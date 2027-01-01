@@ -16,3 +16,4 @@ toda_el_agua_dulce_congelada
 piscina_combustible_nuclear
 caer_dentro_saturno
 bomba_nuclear_luna
+camara_anecoica_24_horas
